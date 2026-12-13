@@ -3,7 +3,7 @@
   "displayName": "VHDL Entity Converter",
   "description": "VHDL entity converter",
   "icon": "images/icon2.png",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "publisher": "SabeelM",
   "repository": "https://github.com/SabeelM/vhdl-entity-converter",
   "engines": {
@@ -25,8 +25,12 @@
         "title": "Copy as component"
       },
       {
-        "command": "vhdl-entity-converter.copy-as-instance",
-        "title": "Copy as instance"
+        "command": "vhdl-entity-converter.copy-as-component-instance",
+        "title": "Copy as instance (component)"
+      },
+      {
+        "command": "vhdl-entity-converter.copy-as-entity-instance",
+        "title": "Copy as instance (entity)"
       },
       {
         "command": "vhdl-entity-converter.copy-ports-as-signals",
@@ -93,10 +97,24 @@
               {
                  "title": "Keyword casing",
                  "type": "string",
-                 "default": "lowercase",
+                 "default": "uppercase",
                  "enum": ["lowercase", "uppercase"],                
                  "description": "Casing used for keywords (does not alter casing of names of signals / generics)",
                  "order" : 4                  
+               },
+              "vhdl-entity-converter.columnAlignment": 
+              {
+                 "title": "Column alignment",
+                 "type": "boolean",
+                 "default": true,
+                 "description": "When enabled, it vertically aligns all constants / signals / ports."               
+               },
+              "vhdl-entity-converter.libraryName": 
+              {
+                 "title": "Library Name",
+                 "type": "string",
+                 "default": "work",
+                 "description": "Library name used for entity instantiations."
                }                   
         }    
       }
@@ -113,7 +131,10 @@
               "command": "vhdl-entity-converter.copy-as-component"
             },
             {
-              "command": "vhdl-entity-converter.copy-as-instance"  
+              "command": "vhdl-entity-converter.copy-as-component-instance"  
+            },
+            {
+              "command": "vhdl-entity-converter.copy-as-entity-instance"  
             },
             {
               "command": "vhdl-entity-converter.copy-ports-as-signals"

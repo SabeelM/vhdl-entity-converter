@@ -81,19 +81,30 @@ function getOptions() {
              "instancePrefix": vscode.workspace.getConfiguration('vhdl-entity-converter').instancePrefix,
              "indentType": vscode.workspace.getConfiguration('vhdl-entity-converter').indentType,
              "indentSpaceCount" : vscode.workspace.getConfiguration('vhdl-entity-converter').indentSpaceCount,
-             "keywordCasing" : vscode.workspace.getConfiguration('vhdl-entity-converter').keywordCasing}
+             "keywordCasing" : vscode.workspace.getConfiguration('vhdl-entity-converter').keywordCasing,
+             "columnAlignment" : vscode.workspace.getConfiguration('vhdl-entity-converter').columnAlignment,
+             "libraryName" : vscode.workspace.getConfiguration('vhdl-entity-converter').libraryName}
 }
 
-function copy_as_instance() {
+function copy_as_component_instance() {
     const entity = parse_entity();
     if (entity != null) {
         let entity_tmpl = new template.entity_cpy_tmpl(entity, getOptions());
-        const text = entity_tmpl.instanceTemplate;
+        const text = entity_tmpl.componentInstanceTemplate;
         vscode.env.clipboard.writeText(text);
         vscode.window.showInformationMessage(`Copied instance of ${entity.name}`);
     }
 }
 
+function copy_as_entity_instance() {
+    const entity = parse_entity();
+    if (entity != null) {
+        let entity_tmpl = new template.entity_cpy_tmpl(entity, getOptions());
+        const text = entity_tmpl.entityInstanceTemplate;
+        vscode.env.clipboard.writeText(text);
+        vscode.window.showInformationMessage(`Copied instance of ${entity.name}`);
+    }
+}
 function copy_generics_as_constants() {
     const entity = parse_entity();
     if (entity != null) {
@@ -130,10 +141,13 @@ function activate(context) {
         copy_as_component();
      })
 
-    let copy_inst_cmd = vscode.commands.registerCommand('vhdl-entity-converter.copy-as-instance', function () {
-       copy_as_instance();
+    let copy_comp_inst_cmd = vscode.commands.registerCommand('vhdl-entity-converter.copy-as-component-instance', function () {
+       copy_as_component_instance();
     })
 
+    let copy_entity_inst_cmd = vscode.commands.registerCommand('vhdl-entity-converter.copy-as-entity-instance', function () {
+       copy_as_entity_instance();
+    })
     let copy_sig_cmd = vscode.commands.registerCommand('vhdl-entity-converter.copy-ports-as-signals', function () {
        copy_ports_as_signals();
     })
@@ -143,7 +157,8 @@ function activate(context) {
     })
 
     context.subscriptions.push(copy_comp_cmd);
-    context.subscriptions.push(copy_inst_cmd);
+    context.subscriptions.push(copy_comp_inst_cmd);
+    context.subscriptions.push(copy_entity_inst_cmd);
     context.subscriptions.push(copy_sig_cmd);
     context.subscriptions.push(copy_const_cmd);
 }

@@ -25,6 +25,8 @@ This extension contributes the following settings:
 * `vhdl-entity-converter.indentType`: Indent either spaces or tab.
 * `vhdl-entity-converter.indentSpaceCount`: How many spaces for each indentation level when the above is selected.
 * `vhdl-entity-converter.keywordCasing`: Select upper/lower case for VHDL Keywords (note: casing of types that are copied will remain in their casing).
+* `vhdl-entity-converter.columnAlignment`: When enabled, it vertically aligns all constants / signals / ports.
+* `vhdl-entity-converter.libraryName`: Library name used for entity instantiations.
 
 ## Known Issues
 None.
@@ -33,6 +35,8 @@ None.
 None.
 
 ## Release Notes
+Changes in each release are documented in the ![CHANGELOG](https://raw.githubusercontent.com/SabeelM/vhdl-entity-converter/refs/heads/master/CHANGELOG.md)
 
-### 1.0.0
-Initial release.
+## License
+This extension is published under the ![GNU GPL license](https://raw.githubusercontent.com/SabeelM/vhdl-entity-converter/refs/heads/master/LICENSE.md).
+
