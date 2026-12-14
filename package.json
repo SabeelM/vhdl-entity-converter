@@ -3,7 +3,7 @@
   "displayName": "VHDL Entity Converter",
   "description": "VHDL entity converter",
   "icon": "images/icon2.png",
-  "version": "0.0.2",
+  "version": "0.0.3",
   "publisher": "SabeelM",
   "repository": "https://github.com/SabeelM/vhdl-entity-converter",
   "engines": {
