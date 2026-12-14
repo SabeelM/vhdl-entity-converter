@@ -2,7 +2,7 @@ LIBRARY IEEE;
 USE IEEE.std_logic_1164.ALL;
 
 
-ENTITY im_a_big_entity IS
+ENTITY im_a_little_entity IS
     PORT (
         clk      : IN STD_ULOGIC;
         rst      : IN STD_ULOGIC;
@@ -10,7 +10,7 @@ ENTITY im_a_big_entity IS
     );
 END ENTITY;
 
-ARCHITECTURE rtl OF im_a_big_entity IS
+ARCHITECTURE rtl OF im_a_little_entity IS
 
 BEGIN
 

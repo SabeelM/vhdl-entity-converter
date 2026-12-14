@@ -1,11 +1,12 @@
 LIBRARY IEEE;
 USE IEEE.std_logic_1164.ALL;
 
-
-ENTITY im_a_little_entity IS
+ENTITY im_a_big_entity IS
     GENERIC (
-        gSCALING_FACTOR  : INTEGER := 100;
-        gCORE_EN         : BOOLEAN := TRUE
+        SCALING_FACTOR  :INTEGER RANGE 2 TO 100 := 34;
+        SCALING_RATIO   : POSITIVE := 2;
+        SCALING_MODE    : STD_LOGIC:='1';
+        SCALING_EN      : BOOLEAN := TRUE
     );
     PORT (
         clk      : IN STD_ULOGIC;
