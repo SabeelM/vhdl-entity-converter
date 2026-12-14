@@ -1,3 +1,7 @@
+## 0.0.4 - 14 December 2026
+* Corrected alignment of default values in copy as component
+* Corrected alignment of default values in copy as constants
+
 ## 0.0.3 - 14 December 2026
 * Corrected changelog date for entry 0.0.2.
 * Fixed bug whereby copy as constants would miss the range of the data type.
