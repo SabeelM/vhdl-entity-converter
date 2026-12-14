@@ -1,3 +1,8 @@
+## 0.0.3 - 14 December 2026
+* Corrected changelog date for entry 0.0.2.
+* Fixed bug whereby copy as constants would miss the range of the data type.
+* Added extra indentation level to copy as instance (lines following the label) to align with general industry & open source adoption of this style.
+
 ## 0.0.2 - 14 December 2026
 * Renamed "Copy as instance" feature into "Copy as instance (component)".
 * Added feature "Copy as instance (entity)".
