@@ -1,4 +1,4 @@
-## 0.0.2 - 14 October 2023
+## 0.0.2 - 14 December 2026
 * Renamed "Copy as instance" feature into "Copy as instance (component)".
 * Added feature "Copy as instance (entity)".
 * Added extension configuration property for column alignment for optional alignment.
